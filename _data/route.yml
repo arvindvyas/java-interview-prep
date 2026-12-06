@@ -1,0 +1,119 @@
+# The 24-week route. To tick a station, set `done:` to the date you finished it, e.g. `done: 2026-12-08`.
+# The home page reads this file, so the route map and progress bars update on the next push.
+
+- id: java
+  name: Java core
+  color: "#7cc4ff"
+  weeks: [[1, 8]]
+  about: From Ruby to Java, one module at a time. Every module has Ruby and Java side by side, code to type, errors to cause on purpose, and exercises with tests.
+  stations:
+    - { id: java-0, title: "Module 0 · Setup: JDK, IntelliJ with AI off, first program", link: java/00-setup.html, done: }
+    - { id: java-1, title: "Module 1 · Variables, types, operators, String", note: "Build: tip calculator", link: java/01-variables-types.html, done: }
+    - { id: java-2, title: "Module 2 · if / switch, loops, arrays", note: "Build: number guessing game", link: java/02-control-flow-arrays.html, done: }
+    - { id: java-3, title: "Module 3 · Methods, static, scope", note: "Build: math utilities", link: java/03-methods.html, done: }
+    - { id: java-4, title: "Module 4 · Classes, objects, constructors, this", note: "Build: BankAccount", done: }
+    - { id: java-5, title: "Module 5 · Inheritance, interfaces, abstract, access modifiers", note: "Build: shapes and payment methods", done: }
+    - { id: java-6, title: "Module 6 · Exceptions", note: "Build: safe input reader", done: }
+    - { id: java-7, title: "Module 7 · Collections and generics", note: "Build: contact book", done: }
+    - { id: java-8, title: "Module 8 · Lambdas, streams, Optional, records", note: "Build: orders report", done: }
+    - { id: java-9, title: "Module 9 · Files and I/O", note: "Build: expense tracker", done: }
+    - { id: java-10, title: "Module 10 · Maven and JUnit 5", note: "Tests for BankAccount", done: }
+    - { id: java-11, title: "Module 11 · Java internals for interviews", note: "equals/hashCode, String pool, JVM memory, GC, threads, ConcurrentHashMap", done: }
+
+- id: spring
+  name: Spring Boot project
+  color: "#b9a7ff"
+  weeks: [[9, 14]]
+  about: "One real project: a subscription billing API with plans, subscriptions, invoices and webhooks."
+  stations:
+    - { id: spring-1, title: "REST controllers, services, DTOs, validation", done: }
+    - { id: spring-2, title: "Spring Data JPA, PostgreSQL, Flyway migrations", done: }
+    - { id: spring-3, title: "Idempotent webhook endpoint", note: "Idempotency keys, retries, duplicate events", done: }
+    - { id: spring-4, title: "Scheduled renewals and failed-invoice retries", done: }
+    - { id: spring-5, title: "Tests: JUnit, Mockito, Testcontainers", done: }
+    - { id: spring-6, title: "Docker and a README with an architecture diagram", done: }
+    - { id: spring-7, title: "Explain out loud: dependency injection, bean scopes", done: }
+    - { id: spring-8, title: "Explain out loud: @Transactional propagation and self-calls", done: }
+    - { id: spring-9, title: "Explain out loud: N+1 in JPA, lazy vs eager, fetch join", done: }
+
+- id: dsa
+  name: DSA in Java
+  color: "#ffd166"
+  weeks: [[2, 24]]
+  about: "Learn each pattern on the DSA for Beginners site, then solve problems on LeetCode. Save every solution in practice/dsa/. Target: about 150 problems. Problem targets are in brackets."
+  stations:
+    - { id: dsa-1, title: "Big O, arrays and hashing (12)", done: }
+    - { id: dsa-2, title: "Two pointers (8)", done: }
+    - { id: dsa-3, title: "Sliding window (8)", done: }
+    - { id: dsa-4, title: "Stack and monotonic stack (8)", done: }
+    - { id: dsa-5, title: "Binary search, including on the answer (10)", done: }
+    - { id: dsa-6, title: "Linked list (8)", done: }
+    - { id: dsa-7, title: "Trees: DFS, BFS, BST (15)", done: }
+    - { id: dsa-8, title: "Heap and top-K (8)", done: }
+    - { id: dsa-9, title: "Intervals (6)", done: }
+    - { id: dsa-10, title: "Greedy (8)", done: }
+    - { id: dsa-11, title: "Backtracking (8)", done: }
+    - { id: dsa-12, title: "Graphs: BFS, DFS, union-find (12)", done: }
+    - { id: dsa-13, title: "Topological sort (5)", done: }
+    - { id: dsa-14, title: "Dynamic programming 1D (12)", done: }
+    - { id: dsa-15, title: "Dynamic programming 2D (10)", done: }
+    - { id: dsa-16, title: "Tries (4)", done: }
+
+- id: lld
+  name: Low-level design
+  color: "#4fd1a5"
+  weeks: [[9, 16]]
+  about: Clean classes, the right pattern, and runnable Java in 90 minutes. Time every problem.
+  stations:
+    - { id: lld-1, title: "SOLID with Java examples", done: }
+    - { id: lld-2, title: "Patterns: Strategy, Factory, Builder, Singleton", done: }
+    - { id: lld-3, title: "Patterns: Observer, State, Decorator, Command", done: }
+    - { id: lld-4, title: "Concurrency for LLD: locks, synchronized, thread-safe singleton", done: }
+    - { id: lld-5, title: "Parking lot", done: }
+    - { id: lld-6, title: "LRU cache", note: "HashMap + doubly linked list", done: }
+    - { id: lld-7, title: "Rate limiter", note: "Token bucket, sliding window", done: }
+    - { id: lld-8, title: "Splitwise", done: }
+    - { id: lld-9, title: "Hotel booking", done: }
+    - { id: lld-10, title: "Vending machine", note: "State pattern", done: }
+    - { id: lld-11, title: "Elevator system", done: }
+    - { id: lld-12, title: "Movie ticket booking", note: "Seat locking", done: }
+    - { id: lld-13, title: "Notification service", done: }
+    - { id: lld-14, title: "Snake and ladder", done: }
+
+- id: hld
+  name: System design
+  color: "#ff9f6e"
+  weeks: [[13, 22]]
+  about: Fundamentals first, then one design a week, on paper, in 45 minutes.
+  stations:
+    - { id: hld-1, title: "Estimates: QPS, storage, bandwidth", done: }
+    - { id: hld-2, title: "Load balancers, stateless services, horizontal scaling", done: }
+    - { id: hld-3, title: "Caching: cache-aside, write-through, eviction, invalidation", done: }
+    - { id: hld-4, title: "SQL vs NoSQL, indexes, replication, sharding", done: }
+    - { id: hld-5, title: "CAP, consistency, distributed transactions, saga", done: }
+    - { id: hld-6, title: "Queues and events: Kafka vs RabbitMQ, outbox", done: }
+    - { id: hld-7, title: "Idempotency, retries, exactly-once effects", done: }
+    - { id: hld-8, title: "Rate limiting, CDN, search, observability", done: }
+    - { id: hld-9, title: "Design: URL shortener", done: }
+    - { id: hld-10, title: "Design: distributed rate limiter", done: }
+    - { id: hld-11, title: "Design: notification system", done: }
+    - { id: hld-12, title: "Design: payment and subscription billing", done: }
+    - { id: hld-13, title: "Design: webhook delivery service", done: }
+    - { id: hld-14, title: "Design: double-entry ledger", done: }
+    - { id: hld-15, title: "Design: hotel booking", done: }
+    - { id: hld-16, title: "Design: chat (WhatsApp)", done: }
+    - { id: hld-17, title: "Design: news feed", done: }
+    - { id: hld-18, title: "Design: distributed job scheduler", done: }
+    - { id: hld-19, title: "Design: document AI pipeline", note: "OCR → LLM → human review", done: }
+
+- id: ai
+  name: AI engineering
+  color: "#c8e68f"
+  weeks: [[17, 20]]
+  about: LLM features built the engineering way, small and measured.
+  stations:
+    - { id: ai-1, title: "LLM APIs from Java: Spring AI or a plain HTTP client", done: }
+    - { id: ai-2, title: "RAG: chunking, embeddings, vector search with pgvector", done: }
+    - { id: ai-3, title: "Tool use and agents", done: }
+    - { id: ai-4, title: "Evals and precision guards", done: }
+    - { id: ai-5, title: "Mini project: receipt extractor with an eval set", done: }

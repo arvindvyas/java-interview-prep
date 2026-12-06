@@ -1,0 +1,118 @@
+---
+layout: default
+title: Route
+---
+<h1>From Ruby to Java, interview-ready in 24 weeks</h1>
+
+<p class="lead">Java, DSA, low-level design and system design, learned by doing. About 1 hour on weekdays and 4–5 hours at the weekend. No books: every lesson you need is on this site.</p>
+
+{%- assign weeks = site.route_weeks -%}
+{%- assign start_s = site.route_start | date: "%s" | plus: 0 -%}
+{%- assign all_total = 0 -%}{%- assign all_done = 0 -%}
+<div class="route" aria-label="24-week route map">
+<div class="r-row"><span></span><div class="r-ticks">
+{%- for n in (1..24) -%}{%- if n == 1 or n == 5 or n == 9 or n == 13 or n == 17 or n == 21 or n == 24 -%}
+{%- assign off = n | minus: 1 | times: 604800 | plus: start_s -%}
+{%- assign left = n | minus: 0.5 | times: 100.0 | divided_by: weeks -%}
+<span style="left:{{ left }}%">W{{ n }} · {{ off | date: "%-d %b" }}</span>
+{%- endif -%}{%- endfor -%}
+</div></div>
+<div class="r-lanes" id="lanes">
+{%- for t in site.data.route -%}
+{%- assign total = t.stations | size -%}{%- assign d = 0 -%}
+{%- for s in t.stations -%}{%- if s.done -%}{%- assign d = d | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign pct = d | times: 100 | divided_by: total -%}
+<div class="r-row"><a class="r-name" href="#{{ t.id }}">{{ t.name }}</a><div class="r-lane">
+{%- for w in t.weeks -%}
+{%- assign l = w[0] | minus: 1 | times: 100.0 | divided_by: weeks -%}
+{%- assign span = w[1] | minus: w[0] | plus: 1 | times: 100.0 | divided_by: weeks -%}
+<div class="r-seg" style="--c:{{ t.color }};left:{{ l }}%;width:{{ span }}%"><i style="width:{{ pct }}%"></i></div>
+{%- endfor -%}
+</div></div>
+{%- endfor -%}
+</div>
+<p class="r-foot">Bright part of each line = stations done. Week 1 starts {{ start_s | date: "%A %-d %B %Y" }}.</p>
+</div>
+
+<div class="meters">
+{%- for t in site.data.route -%}
+{%- assign total = t.stations | size -%}{%- assign d = 0 -%}
+{%- for s in t.stations -%}{%- if s.done -%}{%- assign d = d | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign pct = d | times: 100 | divided_by: total -%}
+{%- assign all_total = all_total | plus: total -%}{%- assign all_done = all_done | plus: d -%}
+<div class="meter" style="--c:{{ t.color }}"><span>{{ t.name }}</span><b>{{ d }} / {{ total }}</b><div class="bar"><i style="width:{{ pct }}%"></i></div></div>
+{%- endfor -%}
+</div>
+<p><b>{{ all_done }} of {{ all_total }} stations done.</b> <span id="week-now"></span></p>
+
+<h2 id="how-to-work">How to work each day</h2>
+
+<ol>
+<li><b>Learn:</b> open the lesson for the station you're on. Type every example yourself.</li>
+<li><b>Practice:</b> write the exercise in <code>practice/</code>, with AI and autocomplete off. Run it until every line says <code>PASS</code>.</li>
+<li><b>Commit:</b> <code>git add . && git commit -m "Module 1: tip calculator" && git push</code></li>
+<li><b>Tick:</b> when a station is finished, open <code>_data/route.yml</code> and set its <code>done:</code> to today's date, for example <code>done: 2026-12-08</code>. Push, and this page updates within a minute.</li>
+</ol>
+
+<blockquote class="tip"><p>Stuck? Ask AI for <b>one hint</b> or a <b>review of your code</b>, never for the solution. Writing it yourself is how the syntax comes back.</p></blockquote>
+
+<h2 id="weekly-routine">Weekly routine</h2>
+
+<table>
+<thead><tr><th>Day</th><th>Time</th><th>What</th></tr></thead>
+<tbody>
+<tr><td>Mon–Fri</td><td>30 min</td><td>One DSA problem by hand, timed. Write down every mistake in <code>practice/mistakes.md</code>.</td></tr>
+<tr><td>Mon–Fri</td><td>30 min</td><td>The current phase's main track: Java, then Spring Boot, then LLD, then system design</td></tr>
+<tr><td>Saturday</td><td>3 hours</td><td>Build: Java exercises, the Spring Boot project, or one timed LLD problem</td></tr>
+<tr><td>Sunday</td><td>90 min</td><td>One system design on paper (from week 13), review the mistakes file, re-solve 2 old problems</td></tr>
+</tbody>
+</table>
+
+<p>Missed a day? Don't double up the next day. Skip it and carry on with the routine. Steady weeks count more than big days.</p>
+
+<h2 id="interview-rounds">What each track prepares you for</h2>
+
+<table>
+<thead><tr><th>Interview round</th><th>Tracks</th><th>You're ready when</th></tr></thead>
+<tbody>
+<tr><td>DSA coding</td><td>DSA in Java</td><td>You solve a medium problem in 30 minutes by hand, 2 times out of 3</td></tr>
+<tr><td>Machine coding / LLD</td><td>Java core, Low-level design</td><td>Parking lot or Splitwise runs, with clean classes, in 90 minutes</td></tr>
+<tr><td>System design</td><td>System design</td><td>You can draw any design on the list in 45 minutes and defend the trade-offs</td></tr>
+<tr><td>Java and Spring questions</td><td>Java core, Spring Boot project</td><td>You can explain your own project's code, line by line</td></tr>
+</tbody>
+</table>
+
+<h2 id="tracks">The tracks, station by station</h2>
+
+{%- for t in site.data.route -%}
+{%- assign total = t.stations | size -%}{%- assign d = 0 -%}
+{%- for s in t.stations -%}{%- if s.done -%}{%- assign d = d | plus: 1 -%}{%- endif -%}{%- endfor -%}
+<div class="track-head" style="--c:{{ t.color }}">
+<h3 id="{{ t.id }}">{{ t.name }} · weeks {% for w in t.weeks %}{{ w[0] }}–{{ w[1] }}{% unless forloop.last %}, {% endunless %}{% endfor %} · {{ d }} / {{ total }} done</h3>
+<p>{{ t.about }}</p>
+<ul class="station-list" style="--c:{{ t.color }}">
+{%- for s in t.stations -%}
+<li{% if s.done %} class="done"{% endif %}>{% if s.link %}<a href="{{ s.link | relative_url }}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}{% if s.note %}<small>{{ s.note }}</small>{% endif %}<small>{% if s.done %}Done {{ s.done | date: "%-d %b %Y" }}{% else %}<code>{{ s.id }}</code>{% endif %}</small></li>
+{%- endfor -%}
+</ul>
+</div>
+{%- endfor -%}
+
+<script>
+(function () {
+  var start = new Date({{ start_s }} * 1000);
+  start = new Date(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate());
+  var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  var wk = Math.floor((today - start) / 864e5 / 7) + 1, weeks = {{ weeks }};
+  var out = document.getElementById('week-now');
+  if (wk < 1) { out.textContent = 'The route starts in ' + Math.round((start - today) / 864e5) + ' day(s).'; return; }
+  if (wk > weeks) { out.textContent = 'Route finished. Keep the weekly routine going.'; return; }
+  out.textContent = 'You are in week ' + wk + ' of ' + weeks + '.';
+  var lanes = document.getElementById('lanes');
+  var m = document.createElement('div');
+  m.className = 'r-now';
+  m.style.left = 'calc(var(--lab) + 10px + (100% - var(--lab) - 10px) * ' + ((wk - 0.5) / weeks) + ')';
+  var s = document.createElement('span'); s.textContent = 'Week ' + wk; m.appendChild(s);
+  lanes.appendChild(m);
+})();
+</script>

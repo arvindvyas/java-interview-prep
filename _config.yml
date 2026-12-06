@@ -1,0 +1,33 @@
+title: Java Interview Prep
+description: A 24-week route from Ruby to Java, DSA, low-level design and system design. Learn by doing, no books.
+repo_url: https://github.com/arvindvyas/java-interview-prep
+dsa_url: https://arvindvyas.github.io/dsa-for-beginners/
+route_start: 2026-12-07
+route_weeks: 24
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+
+relative_links:
+  enabled: true
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - "**/*.java"
+  - "**/*.rb"
+  - "**/*.class"
